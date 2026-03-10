@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project 1 - Simple HTML Website</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+        }
+
+        nav {
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            color: #00f2fe;
+        }
+
+        section {
+            padding: 80px 20px;
+        }
+
+        .project-view-img {
+            width: 60%;
+            max-width: 500px;
+            border-radius: 15px;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .project-content {
+            max-width: 700px;
+            margin: auto;
+            text-align: left;
+        }
+
+        .project-content h3 {
+            margin-top: 25px;
+        }
+
+        .project-content ul {
+            margin-left: 20px;
+        }
+
+        pre {
+            background: black;
+            color: #00f2fe;
+            padding: 15px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .project-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #00f2fe;
+            color: black;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .project-btn:hover {
+            background: white;
+        }
+    </style>
+
+</head>
+<body>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="projects.html">My Projects</a>
+    <a href="about.html">About Me</a>
+    <a href="contact.html">My Details</a>
+</nav>
+
+<section>
+    <h1>Simple HTML Website</h1>
+
+    <img src="project1.jpg" alt="Project 1 Image" class="project-view-img">
+
+    <div class="project-content">
+        <h3>Project Description</h3>
+        <p>
+            This project is a simple website created using HTML and CSS.
+            It demonstrates webpage structure, layout design, and styling.
+        </p>
+
+        <h3>Technologies Used</h3>
+        <ul>
+            <li>HTML5</li>
+            <li>CSS3</li>
+        </ul>
+
+        <h3>Sample Code</h3>
+        <pre>
+&lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+&lt;p&gt;This is a simple HTML project.&lt;/p&gt;
+        </pre>
+
+        <a href="projects.html" class="project-btn">⬅ Back to Projects</a>
+    </div>
+</section>
+
+</body>
+</html>

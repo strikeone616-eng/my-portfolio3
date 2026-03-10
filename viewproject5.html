@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FIRE ALARM SYSTEM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* Reset & fonts */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+        /* Animated gradient background */
+        body {
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #00c6ff, #4CAF50);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin: 20px auto;
+            width: fit-content;
+        }
+
+        nav a {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(45deg, #4CAF50, #00c6ff);
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            transform: skewX(-20deg);
+            transition: all 0.5s;
+        }
+
+        nav a:hover::after {
+            left: 200%;
+        }
+
+        nav a:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Section */
+        section {
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        h1 { margin-bottom: 30px; font-size: 40px; }
+
+        .project-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 900px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .project-view-img {
+            width: 60%;
+            max-width: 500px;
+            border-radius: 15px;
+            margin: 20px auto;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .project-view-img:hover {
+            transform: scale(1.05);
+        }
+
+        .project-content h3 { margin-top: 20px; font-size: 22px; }
+        .project-content ul { margin-left: 20px; }
+
+        pre {
+            background: rgba(0,0,0,0.7);
+            color: #00c6ff;
+            padding: 15px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .project-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #4CAF50, #00c6ff);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.4s;
+        }
+
+        .project-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">My Projects</a>
+    <a href="about.html">About Me</a>
+    <a href="contact.html">Contacts</a>
+</nav>
+
+<section>
+    <h1>fire detector System </h1>
+
+    <img src="flame.png" alt="Project Image" class="project-view-img">
+
+    <div class="project-card">
+        <h3>Project Description</h3>
+        <p>
+           This Arduino-based fire detection system uses an infrared (IR) flame sensor (760-1100 nm) to detect fire within 1 meter, activating a buzzer and LED alarm when heat/flame is detected. The system uses an Arduino Uno to monitor the sensor's digital or analog output, providing a low-cost, real-time safety solution for detecting fire hazards in homes or offices
+        </p>
+
+        <h3>Technologies Used</h3>
+        <ul>
+            <li>ARDUINO IDE</li>
+        </ul>
+
+        <h3>Code</h3>
+        <pre>
+#define MQ2_PIN A0      // Analog pin for MQ-2 smoke sensor
+#define BUZZER_PIN 8    // Digital pin for buzzer
+#define LED_PIN 13      // Onboard LED
+
+int smokeThreshold = 300; // Adjust this value based on your environment
+
+void setup() {
+  Serial.begin(9600);          // Start serial communication
+  pinMode(BUZZER_PIN, OUTPUT); // Buzzer as output
+  pinMode(LED_PIN, OUTPUT);    // LED as output
+}
+
+void loop() {
+  int smokeLevel = analogRead(MQ2_PIN); // Read smoke sensor value
+  Serial.print("Smoke Level: ");
+  Serial.println(smokeLevel);
+
+  if(smokeLevel > smokeThreshold) {
+    // Fire detected
+    digitalWrite(BUZZER_PIN, HIGH);
+    digitalWrite(LED_PIN, HIGH);
+    Serial.println("🔥 Fire Detected! 🔥");
+  } else {
+    // No fire
+    digitalWrite(BUZZER_PIN, LOW);
+    digitalWrite(LED_PIN, LOW);
+  }
+
+  delay(500); // Small delay for stability
+}        </pre>
+
+        <a href="projects.html" class="project-btn">⬅ Back to Projects</a>
+    </div>
+</section>
+
+</body>
+</html>

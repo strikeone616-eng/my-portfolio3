@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project 3 - Number Guessing Game</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #00c6ff, #4CAF50);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin: 20px auto;
+            width: fit-content;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(45deg, #4CAF50, #00c6ff);
+            border-radius: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            transform: skewX(-20deg);
+            transition: all 0.5s;
+        }
+
+        .nav-btn:hover::after {
+            left: 200%;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        section {
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 40px;
+        }
+
+        .project-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 900px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .project-view-img {
+            width: 60%;
+            max-width: 500px;
+            border-radius: 15px;
+            margin: 20px auto;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .project-view-img:hover {
+            transform: scale(1.05);
+        }
+
+        .project-content h3 {
+            margin-top: 20px;
+            font-size: 22px;
+        }
+
+        .project-content ul {
+            margin-left: 20px;
+        }
+
+        pre {
+            background: rgba(0,0,0,0.7);
+            color: #00c6ff;
+            padding: 15px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .project-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #4CAF50, #00c6ff);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.4s;
+        }
+
+        .project-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-btn">Home</a>
+    <a href="projects.html" class="nav-btn">My Projects</a>
+    <a href="about.html" class="nav-btn">About Me</a>
+    <a href="contact.html" class="nav-btn">Contacts</a>
+</nav>
+
+<section>
+    <h1>Number Guessing Game Project</h1>
+
+    <img src="number-guessing-game-c-project-Thumbnail.png" alt="Project Image" class="project-view-img">
+
+    <div class="project-card">
+        <h3>Project Description</h3>
+        <p>
+           The Number Guessing Game is a console-based interactive project where the system randomly generates a number and challenges the user to guess it in the fewest attempts. Feedback is given after each guess until the correct number is guessed.
+        </p>
+
+        <h3>Technologies Used</h3>
+        <ul>
+            <li>Java Language</li>
+        </ul>
+
+        <h3>Sample Code</h3>
+        <pre>
+import java.util.Random;
+import java.util.Scanner;
+// ... full code here ...
+        </pre>
+<h3>Output</h3>
+            <img src="outputguess.png" alt="Project 1 Output" class="project-view-img">
+
+        <a href="projects.html" class="project-btn">⬅ Back to Projects</a>
+    </div>
+</section>
+
+</body>
+</html>
